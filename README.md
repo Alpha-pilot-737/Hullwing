@@ -7,9 +7,9 @@ This repository holds only the web page (`index.html`, `screenshot.png`, `favico
 ## Publish with GitHub Pages
 1. Settings → Pages.
 2. Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
-3. Save. The site appears at https://alpha-pilot-737.github.io/Hullwing/ after a minute or two.
+3. Save. The site appears at https://wingover-studio.github.io/Hullwing/ after a minute or two.
 
 Hullwing™ is an unofficial fan project, not made by, affiliated with or endorsed by Cloud Imperium Games, Roberts Space Industries or MOZA.
 
-© 2026 Alpha Studio.
+© 2026 Wingover Studio.
 

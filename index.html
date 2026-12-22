@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hullwing</title>
 <meta name="claude:search" content="A one-page landing site for Hullwing, an unofficial fan-made Windows app that turns Star Citizen's official flight data into force feedback on MOZA flight-stick bases. Dark space-themed page with an orange accent, a screenshot of the app, the effects you feel, a safety and tech section and a work in progress notice. Like a product teaser or launch page.">
-<meta name="description" content="Hullwing™: force feedback for Star Citizen on MOZA AB6 and AB9 bases. Feel engines, afterburner, buffeting, g-force, hits and gunfire through your stick. Free for noncommercial use. In development.">
+<meta name="description" content="Hullwing™: force feedback for Star Citizen, tested on the MOZA AB6 (AB9 untested). Feel Engine Hum, Afterburner, Buffeting, G-Force and Gun Recoil through your stick. Free for noncommercial use. In development.">
 <meta property="og:title" content="Hullwing™: force feedback for Star Citizen on MOZA bases">
 <meta property="og:description" content="Feel your ship through the stick. An unofficial fan app for Windows, in development.">
-<meta property="og:image" content="https://alpha-pilot-737.github.io/Hullwing/screenshot.png">
+<meta property="og:image" content="https://wingover-studio.github.io/Hullwing/screenshot.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:dark;--bg:#0b1016;--panel:#121a23;--line:#22303d;--ink:#e8eef4;--dim:#a5b4c3;--or:#f5a623;--bl:#4fc3f7}
@@ -53,6 +53,7 @@ h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0 0 8px}
 .feel li{padding:14px 0;border-top:1px solid var(--line)}
 .feel b{display:block;font-size:17px}
 .feel span{color:var(--dim);font-size:15px}
+.feel li.atm b{color:var(--or)}
 .feel li.new b::after{content:"Gunfire tested in game";margin-left:8px;font-size:13px;font-weight:600;color:var(--or)}
 .alt{background:var(--panel);border-block:1px solid var(--line)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
@@ -62,9 +63,20 @@ h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0 0 8px}
 .steps p,.grid2 p{margin:0;color:var(--dim);font-size:16px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
 .grid2 em{font-style:normal;color:var(--or);font-weight:600}
+.atmo-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.atmo-row b{font-size:19px}
+.atmo-row span{display:block;color:var(--dim);font-size:16px}
+.w{height:10px;border-radius:5px;background:#1e2a36;margin:10px 0;overflow:hidden}
+.w u{display:block;height:100%;background:linear-gradient(90deg,var(--bl),var(--or));border-radius:5px}
+.note{color:var(--dim);font-size:14px;margin:20px 0 0}
+@media(max-width:860px){.atmo-row{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 footer p{margin:0 0 10px;max-width:70em}
 @media(max-width:860px){.hero,.steps,.grid2,.trust{grid-template-columns:minmax(0,1fr)}}
+.star{color:var(--or);text-decoration:none;margin-left:2px}
+.note-bases{color:var(--tx,#dfe6ee);border-left:3px solid var(--or);padding-left:12px;margin-bottom:18px}
+.signup{padding-top:48px;padding-bottom:48px}
+.hero p.fine,p.fine{font-size:13.5px!important;line-height:1.4;opacity:.8;margin-top:-4px}
 </style>
 </head>
 <body>
@@ -90,25 +102,39 @@ footer p{margin:0 0 10px;max-width:70em}
     <div>
       <p class="name">Hullwing<span class="tm">™</span></p>
       <h1>Force feedback for Star Citizen on MOZA bases</h1>
-      <p class="req">Requires a MOZA AB6 or AB9 force feedback base.</p>
-      <p>That's a motorised flight stick base that can push back against your hand.</p>
-      <p class="lede">Feel your ship through the stick. Hullwing reads the flight data that Star Citizen shares with apps on your own PC, and turns engine hum, afterburner, buffeting, g-force, hits and gunfire into force feedback you can tune.</p>
+      <p class="req">A free Windows app. Tested on the MOZA AB6. The AB9 should work but is untested. Other brands are planned.<a href="#more-bases" class="star" aria-label="See note on more bases">*</a></p>
+      <p class="fine">Ordinary joysticks without force feedback won't work.</p>
+      <p>A force feedback base is a motorised flight stick base that pushes back against your hand.</p>
+      <p class="lede">Feel the air through your stick. Drop into thick atmosphere and the stick turns heavy and fights you. Climb back out to space and it goes light again. Engine Hum, Afterburner, Buffeting, G-Force and Gun Recoil sit on top, so the feel changes with the air you're flying through.</p>
       <div class="cta">
-        <a class="btn" id="feedback" href="https://docs.google.com/forms/d/1XYL33ODRvi3nQXXEcSYbfXCXDsnqkhcYeY0xzxw5n_o/viewform" rel="noopener">Get notified or join the beta</a>
-        <span class="free">Free for noncommercial use.</span>
+        <a class="btn" id="feedback" href="https://docs.google.com/forms/d/1XYL33ODRvi3nQXXEcSYbfXCXDsnqkhcYeY0xzxw5n_o/viewform" rel="noopener">Join the list</a>
+        <span class="free">Choose release news or beta testing. Opens a short Google Form that asks for your email. Free for noncommercial use.</span>
       </div>
     </div>
     <figure style="margin:0">
-      <img class="shot" src="screenshot.png" width="2480" height="1640" alt="The Hullwing app's Fly screen: game link Flying, stick MOZA base, ship Gladius, and live bars for engine hum, afterburner, buffeting, g-force and stiffness.">
-      <figcaption class="cap">The Fly screen in version 0.4.14, showing sample values for a Gladius.</figcaption>
+      <img class="shot" src="screenshot.png" width="2480" height="1380" alt="The Hullwing app's Fly screen: game link Flying, stick MOZA base, ship Gladius, and live bars for Engine Hum, Afterburner, Buffeting, G-Force, Air Load, Quantum, Guns, and Gear and Fuel.">
+      <figcaption class="cap">The Fly screen in version 0.5.14, showing sample values for a Gladius.</figcaption>
     </figure>
   </div>
   <div class="band in trust">
-    <div><b>Reads data only</b><span>It never sends input to the game.</span></div>
+    <div><b>Reads data only</b><span>It reads the game's flight data and your fire buttons, and never sends input to the game.</span></div>
     <div><b>No mods, no memory reading</b><span>Nothing is added to or changed in the game.</span></div>
-    <div><b>Leaves the game alone</b><span>It never touches the game process or its anti-cheat.</span></div>
+    <div><b>Leaves the game alone</b><span>Uses the game's own telemetry. Doesn't change game files, read game memory or send input.</span></div>
   </div>
 </header>
+
+<section class="band atmo">
+  <div class="in">
+    <h2>Air pushes back!</h2>
+    <p class="lead2">As the air thickens and you speed up, the stick gets harder to move off center. The feel changes with the air and your speed.</p>
+    <div class="atmo-row">
+      <div><b>In space</b><div class="w" aria-hidden="true"><u style="width:8%"></u></div><span>No air, so the stick stays light and free.</span></div>
+      <div><b>Thin air or slow</b><div class="w" aria-hidden="true"><u style="width:40%"></u></div><span>It firms up as the air builds and the ship picks up speed.</span></div>
+      <div><b>Thick air at speed</b><div class="w" aria-hidden="true"><u style="width:85%"></u></div><span>A fast run through dense air, like Orison's, feels heavy. Buffeting shakes the stick as well.</span></div>
+    </div>
+    <p class="note">Bars show the idea, not measured values. Tested on a real flight into Orison, and tuned after it so full weight is kept for the hardest moments.</p>
+  </div>
+</section>
 
 <section class="band">
   <div class="in">
@@ -124,7 +150,7 @@ footer p{margin:0 0 10px;max-width:70em}
     <p class="lead2">Star Citizen 5.0 added an official way for the game to share flight data, called game telemetry, with apps on your own PC.</p>
     <div class="steps">
       <div><h3>Turn on game telemetry</h3><p>Switch it on in the game's options and paste its passphrase into Hullwing once.</p></div>
-      <div><h3>Hullwing reads it</h3><p>Speed, g-forces, engine state, hits and more come straight from the game. Hullwing matches the feel to your ship.</p></div>
+      <div><h3>Hullwing reads it</h3><p>Speed, Air, G-Force, Engine State and more come straight from the game. Hullwing matches the feel to your ship.</p></div>
       <div><h3>Your base pushes back</h3><p>Hullwing drives force feedback on your MOZA base. It can open by itself with the RSI Launcher and close with the game.</p></div>
     </div>
   </div>
@@ -135,9 +161,9 @@ footer p{margin:0 0 10px;max-width:70em}
     <h2>Safety and tech</h2>
     <p class="lead2">Effects start gentle, and you stay in control of how hard the stick pushes.</p>
     <div class="grid2">
-      <div><h3>Stopping</h3><p>Everything stops at once with the Stop all effects button, Mute or the Scroll Lock key. It also stops in menus, on foot, when the app closes, and if the game stops sending data for about a second. What happens if the app itself crashes hasn't been tested yet.</p></div>
+      <div><h3>Stopping</h3><p>Everything stops at once with the Stop all effects button, Mute or the Scroll Lock key. It also stops in menus, on foot, when the app closes, and if the game stops sending data for about a second. If the app itself crashes, it's designed to stop all force, but that hasn't been fully tested yet.</p></div>
       <div><h3>Strength limits</h3><p>Every slider runs from 0 to 150%, where 100% is the tuned strength. Nothing ever goes past the stick's maximum, and effects never push the stick to one side. The Intense and custom presets can hit hard, so work up to them.</p></div>
-      <div><h3>MOZA Pit House</h3><p>Hullwing uses Windows' standard force feedback, the same way games do, and includes no MOZA software. Your base's overall force setting in Pit House still applies, so start it low the first time.</p></div>
+      <div><h3>MOZA Pit House</h3><p>Hullwing uses Windows' standard force feedback, the same way games do, and includes no MOZA software. Your base's overall force setting in Pit House still applies, so start it low the first time. Don't run Pit House's own force feedback tuning or tests while Hullwing is running.</p></div>
       <div><h3>One app at a time</h3><p>Close any other force feedback app before starting Hullwing. Two apps driving the base at once fight each other.</p></div>
     </div>
   </div>
@@ -145,36 +171,45 @@ footer p{margin:0 0 10px;max-width:70em}
 
 <section class="band alt">
   <div class="in grid2">
-    <div><h3>Bases</h3><p>Built and tested on the <em>MOZA AB6</em>. The AB9 should also work but hasn't been tested yet.</p></div>
+    <div><h3>Bases<a href="#more-bases" class="star" aria-label="See note on more bases">*</a></h3><p>Built and tested on the <em>MOZA AB6</em>. The AB9 should also work but hasn't been tested yet.</p></div>
     <div><h3>System</h3><p>Windows 10 or 11, and Star Citizen 5.0 or later with game telemetry turned on.</p></div>
-    <div><h3>Guns and missiles</h3><p>Hullwing combines your fire button with the game's weapon mode to add recoil. Gunfire has been tested in the live game.</p></div>
+    <div><h3>Guns and Missiles</h3><p>Hullwing combines your fire button with the game's weapon mode to add recoil. Gunfire has been tested in the live game.</p></div>
     <div><h3>When</h3><p>Hullwing is being test-flown now. It will be announced here and in the Star Citizen and MOZA communities when it's ready.</p></div>
   </div>
 </section>
 
+<section class="band in signup">
+  <h2>Want to fly it?</h2>
+  <p>Join the list to hear when Hullwing is released, or to ask for a place in the beta.</p>
+  <div class="cta">
+    <a class="btn" href="https://docs.google.com/forms/d/1XYL33ODRvi3nQXXEcSYbfXCXDsnqkhcYeY0xzxw5n_o/viewform" rel="noopener">Join the list</a>
+    <span class="free">Choose release news or beta testing. Opens a short Google Form that asks for your email.</span>
+  </div>
+</section>
 <footer class="band">
   <div class="in">
+    <p id="more-bases" class="note-bases"><span class="star">*</span> <b>More bases to come.</b> Hullwing is meant for every force feedback stick, not just MOZA. The MOZA AB6 is simply what we have on the bench right now, so it's the first base we've tested. Support for other bases will follow as we're able to test them.</p>
     <p>Hullwing™ is an unofficial fan project. It is not made by, affiliated with or endorsed by Cloud Imperium Games, Roberts Space Industries or MOZA.</p>
     <p>Star Citizen®, Roberts Space Industries® and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. MOZA is a trademark of its owner. All other trademarks belong to their owners.</p>
-    <p>Hullwing is free for noncommercial use under the PolyForm Noncommercial License 1.0.0. © 2026 Alpha Studio.</p>
+    <p>Hullwing is free for noncommercial use under the PolyForm Noncommercial License 1.0.0. © 2026 Wingover Studio.</p>
+    <p><a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Statement</a> · <a href="mailto:hullwing.sc@gmail.com">hullwing.sc@gmail.com</a></p>
   </div>
 </footer>
 
 <script>
 {
   const fx=[
-    ["Engine hum","A steady hum while the engines are on."],
+    ["Atmosphere Stiffness","The stick gets heavier in thicker air and at higher speed, and goes light in space.",2],
     ["Afterburner","A high buzz that fades in and out with your boost."],
     ["Buffeting","A light buffet in atmosphere that rises with speed."],
-    ["G-force","A slow, heavy throb and a heavier stick in hard turns."],
-    ["Stiffness","A centring spring that firms up with speed in atmosphere."],
-    ["Hits","A short jolt for hull hits and a softer thump for shields."],
+    ["G-Force","A slow, heavy throb and a heavier stick in hard turns."],
+    ["Engine Hum","A steady hum while the engines are on."],
     ["Quantum","A rumble that builds as the drive spools, then a firm pulse as you jump."],
-    ["Guns and missiles","A rattle while you fire guns and a kick when a missile launches.",1],
-    ["Gear and touchdown","A light vibration as the gear moves and a bump on landing that matches your descent."],
-    ["Low fuel","A short pulse every few seconds when fuel runs low."]
+    ["Guns and Missiles","A rattle while you fire guns and a kick when a missile launches.",1],
+    ["Gear and Touchdown","A light vibration as the gear moves and a bump on landing that matches your descent."],
+    ["Low Fuel","A short pulse every few seconds when fuel runs low."]
   ];
-  document.getElementById("feel").innerHTML=fx.map(([n,d,t])=>`<li${t?' class="new"':''}><b>${n}</b><span>${d}</span></li>`).join("");
+  document.getElementById("feel").innerHTML=fx.map(([n,d,t])=>`<li${t==1?' class="new"':t==2?' class="atm"':''}><b>${n}</b><span>${d}</span></li>`).join("");
   let s="",r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
   for(let i=0;i<140;i++)s+=`<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*560).toFixed(0)}" r="${(rnd()*1.3+.3).toFixed(2)}" opacity="${(rnd()*.6+.2).toFixed(2)}"/>`;
   document.getElementById("stars").innerHTML=s;
